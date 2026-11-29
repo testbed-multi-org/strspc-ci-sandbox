@@ -1,5 +1,12 @@
 name: strspc check
 
+# This check runs on pull_request, from the pull request's own head: the pull
+# request it gates can change or delete this file. To make it a gate a pull
+# request can't forge, protect .github/workflows/** with one of:
+#   - protected-paths in SteerSpec/strspc-pr-review
+#   - code-owner review of .github/
+#   - a required workflow in an organization ruleset
+
 on:
   push:
     branches: [main]
@@ -11,7 +18,7 @@ permissions:
 
 jobs:
   check:
-    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@b13de10d95e773bc81aa33bd6f46f7d41dda4a2e
+    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@1bd749add35845c33fb3c11fd4870355c39f8e4c
     permissions:
       contents: read
       pull-requests: read
