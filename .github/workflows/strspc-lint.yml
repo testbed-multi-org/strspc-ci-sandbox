@@ -1,20 +1,5 @@
 name: strspc lint
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
+on: [push, pull_request]
 jobs:
   rules:
-    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@b13de10d95e773bc81aa33bd6f46f7d41dda4a2e
-    permissions:
-      contents: read
-      pull-requests: read
-    with:
-      path: rules/
-      strict: true
+    uses: ./.github/workflows/stub-lint.yml
