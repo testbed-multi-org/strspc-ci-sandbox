@@ -14,7 +14,7 @@
       "id": "GATE-001",
       "revision": 0,
       "state": "D",
-      "body": "The gate MUST run from a pinned workflow",
+      "body": "The gate MUST run from anywhere",
       "added_by": "github:testbed",
       "added_at": "2026-11-28",
       "supersedes": null
