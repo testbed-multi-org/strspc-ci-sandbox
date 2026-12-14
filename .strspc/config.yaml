@@ -4,16 +4,17 @@
 # Rule sources — where to fetch rules from
 rules:
   # Core rules from the SteerSpec specification
-  - source: github://SteerSpec/strspc-rules@v1.28.0/rules/core
+  - source: github://SteerSpec/strspc-rules@v1.32.0/rules/core
     scope: global
 
-  # Local rules (uncomment after strspc realm init)
+  # Local rules (uncomment after strspc realm init). global applies them to
+  # the whole project; local would limit them to files under ./rules/.
   # - source: ./rules/
-  #   scope: local
+  #   scope: global
 
 # AI evaluator settings
 evaluator:
-  provider: claude          # requires ANTHROPIC_API_KEY; use "null" to skip AI evaluation
+  provider: claude          # requires ANTHROPIC_API_KEY; static-only or a bare null skips AI evaluation
   # model: claude-haiku-5-5    # model override (the default)
   # effort: medium             # low | medium | high | xhigh | max
 
