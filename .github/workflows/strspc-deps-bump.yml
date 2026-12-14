@@ -1,0 +1,27 @@
+name: strspc deps bump
+
+# Opens a pull request when a dependency of this realm has a newer release.
+# Dependabot and Renovate cannot read realm.json, so this does it. It never
+# merges.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    uses: SteerSpec/.github/.github/workflows/strspc-deps-bump.yml@744f7bf47c3ba1a2b9de172e8741d5a346fbbe60
+    with:
+      path: rules/
+    secrets:
+      # A token with contents and pull-requests write, so the bump pull
+      # request triggers this repository's checks. Add it as a repository
+      # secret named STRSPC_GITHUB_TOKEN.
+      STRSPC_GITHUB_TOKEN: ${{ secrets.STRSPC_GITHUB_TOKEN }}
+      # Optional: read-only token for dependencies in private repositories.
+      STRSPC_READ_TOKEN: ${{ secrets.STRSPC_READ_TOKEN }}
