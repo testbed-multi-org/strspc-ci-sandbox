@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   bump:
-    uses: SteerSpec/.github/.github/workflows/strspc-deps-bump.yml@485b1f4ee8d617b47d3e2372f9eab8960a0e26ed
+    uses: SteerSpec/.github/.github/workflows/strspc-deps-bump.yml@34c7d5cd7d365f7ea07112608b55d12a2b789ea3
     with:
       path: rules/
     secrets:
