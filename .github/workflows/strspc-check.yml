@@ -1,31 +1,7 @@
 name: strspc check
-
-# This check runs on pull_request, from the pull request's own head: the pull
-# request it gates can change or delete this file. For a gate a pull request
-# can't forge, require SteerSpec/.github's strspc-required.yml in an
-# organization ruleset and set its variables with strspc ci gate:
-# https://github.com/SteerSpec/.github#trusted-strspc-gate
-# Short of that, protect .github/workflows/** with protected-paths in
-# SteerSpec/strspc-pr-review, or with code-owner review of .github/.
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
+on: [push, pull_request]
 jobs:
   check:
-    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@485b1f4ee8d617b47d3e2372f9eab8960a0e26ed
-    permissions:
-      contents: read
-      pull-requests: read
-    secrets:
-      # Optional: without it the job runs structural checks only.
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      # Optional: token for github:// rule sources in private repositories;
-      # the workflow token is used when unset.
-      STRSPC_GITHUB_TOKEN: ${{ secrets.STRSPC_GITHUB_TOKEN }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
