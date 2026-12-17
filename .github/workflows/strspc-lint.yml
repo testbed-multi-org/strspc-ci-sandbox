@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   rules:
-    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@603803e1d7e4591649e62c88234072f438249d2e
+    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@a82cb67b29a17af6ee9796a88dde1b803cd8e9ab
     permissions:
       contents: read
       pull-requests: read

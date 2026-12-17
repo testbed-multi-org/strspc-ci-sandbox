@@ -1,3 +1,3 @@
 # strspc-ci-sandbox
 
-Realm under test for the strspc-gate e2e testbed. Synced from SteerSpec/.github@603803e1d7e4591649e62c88234072f438249d2e with `strspc ci init` (strspc 1.59.0).
+Realm under test for the strspc-gate e2e testbed. Synced from SteerSpec/.github@a82cb67b29a17af6ee9796a88dde1b803cd8e9ab with `strspc ci init` (strspc 1.59.0).
